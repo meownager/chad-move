@@ -1,21 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chad-move</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#111827"><link rel="stylesheet" href="style.css"></head><body>
-<header><h1>chad-move</h1><small>Capture Hands-free Audio &amp; Documentation on-the-Move</small></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>chad-move</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#383a80"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0M12 17v4m-3 0h6"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+</defs></svg>
+<header class="bar"><div class="brand"><img src="icon.svg" alt=""><div><b>chad-move</b><small>Hands-free work log</small></div></div>
+<button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></header>
+
 <main>
-<section id="capture">
-<div class="row"><label><input type="radio" name="mode" value="verbatim" checked> Word-for-word</label><label><input type="radio" name="mode" value="summary"> Summary</label></div>
-<button id="rec" class="big" disabled>🎙 Tap to record</button>
-<p id="status">Loading…</p>
-<textarea id="text" rows="5" placeholder="Transcript appears here. Edit if needed."></textarea>
-<pre id="summary" hidden></pre>
-<label class="btn">📷 Add photo<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
-<img id="preview" hidden alt="work photo"><p id="qc"></p>
-<button id="save" class="big" disabled>✅ Save entry</button>
+<section id="view-capture" class="view">
+<div class="card">
+<div class="card-head"><h2>New entry</h2><span class="muted" id="now"></span></div>
+<div class="seg" role="tablist"><input type="radio" name="mode" id="m1" value="verbatim" checked><label for="m1">Word-for-word</label><input type="radio" name="mode" id="m2" value="summary"><label for="m2">Summary</label></div>
+<div class="recwrap"><button id="rec" class="rec" disabled aria-label="Record"><svg><use href="#i-mic"/></svg></button><div id="timer" class="timer">0:00</div><p id="status" class="status">Loading…</p><div class="progress" hidden><i id="prog"></i></div></div>
+</div>
+
+<div class="card"><div class="card-head"><h3>Transcript</h3><span class="chip" id="asrChip" hidden></span></div>
+<textarea id="text" rows="4" placeholder="Your words appear here. Tap to edit."></textarea>
+<div id="summary" hidden><dl id="sumList"></dl><span class="chip" id="groundChip"></span></div></div>
+
+<div class="card"><div class="card-head"><h3>Photo</h3><span class="chip" id="qcChip" hidden></span></div>
+<label class="drop" id="drop"><input id="photo" type="file" accept="image/*" capture="environment" hidden><svg><use href="#i-cam"/></svg><span>Add work photo</span></label>
+<div class="shot" id="shot" hidden><img id="preview" alt="Work photo"><label class="btn ghost sm" for="photo">Retake</label></div>
+<p class="hint" id="qcText"></p></div>
+
+<button id="save" class="btn primary block" disabled><svg><use href="#i-check"/></svg>Save entry</button>
 </section>
-<section><h2>Entries</h2><div class="row noprint"><button id="csv">Export CSV</button><button id="pdf">Print / PDF</button></div><ul id="list"></ul></section>
-<details class="noprint"><summary>Settings</summary>
-<label>Speech model <select id="asrModel"><option value="Xenova/whisper-tiny.en">tiny (fast, low-end phones)</option><option value="Xenova/whisper-base.en">base (more accurate)</option></select></label>
-<label>Gemini API key (stored on this device only) <input id="key" type="password" autocomplete="off"></label>
-<label>Gemini model <input id="gmodel" value="gemini-2.5-flash"></label>
-</details>
-</main><footer>Author: Syeda M.</footer>
+
+<section id="view-log" class="view" hidden>
+<div class="card-head pad"><h2>Entries <span class="muted" id="count"></span></h2>
+<div class="row"><button class="btn ghost sm" id="csv"><svg><use href="#i-down"/></svg>CSV</button><button class="btn ghost sm" id="pdf"><svg><use href="#i-down"/></svg>PDF</button></div></div>
+<ul id="list" class="list"></ul><p class="empty muted" id="empty">No entries yet. Record your first one.</p>
+</section>
+<footer class="sig">chad-move · Designed &amp; built by Syeda M.</footer>
+</main>
+
+<nav class="tabs"><button class="tab on" data-v="capture"><svg><use href="#i-plus"/></svg>Capture</button><button class="tab" data-v="log"><svg><use href="#i-list"/></svg>Entries</button></nav>
+<div id="toast" class="toast" role="status"></div>
+
+<dialog id="settings"><form method="dialog"><h2>Settings</h2>
+<label>Speech model<select id="asrModel"><option value="Xenova/whisper-tiny.en">Tiny · fastest</option><option value="Xenova/whisper-base.en">Base · more accurate</option></select></label>
+<label>Gemini API key<input id="key" type="password" autocomplete="off" placeholder="Stored on this device only"></label>
+<label>Gemini model<input id="gmodel" value="gemini-2.5-flash"></label>
+<button class="btn primary block">Done</button></form></dialog>
 <script type="module" src="app.js"></script></body></html>
