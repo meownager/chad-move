@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chad-move</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#111827"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>chad-move</h1><small>Capture Hands-free Audio &amp; Documentation on-the-Move</small></header>
+<main>
+<section id="capture">
+<div class="row"><label><input type="radio" name="mode" value="verbatim" checked> Word-for-word</label><label><input type="radio" name="mode" value="summary"> Summary</label></div>
+<button id="rec" class="big" disabled>🎙 Tap to record</button>
+<p id="status">Loading…</p>
+<textarea id="text" rows="5" placeholder="Transcript appears here. Edit if needed."></textarea>
+<pre id="summary" hidden></pre>
+<label class="btn">📷 Add photo<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+<img id="preview" hidden alt="work photo"><p id="qc"></p>
+<button id="save" class="big" disabled>✅ Save entry</button>
+</section>
+<section><h2>Entries</h2><div class="row noprint"><button id="csv">Export CSV</button><button id="pdf">Print / PDF</button></div><ul id="list"></ul></section>
+<details class="noprint"><summary>Settings</summary>
+<label>Speech model <select id="asrModel"><option value="Xenova/whisper-tiny.en">tiny (fast, low-end phones)</option><option value="Xenova/whisper-base.en">base (more accurate)</option></select></label>
+<label>Gemini API key (stored on this device only) <input id="key" type="password" autocomplete="off"></label>
+<label>Gemini model <input id="gmodel" value="gemini-2.5-flash"></label>
+</details>
+</main><footer>Author: Syeda M.</footer>
+<script type="module" src="app.js"></script></body></html>
