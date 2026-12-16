@@ -1,4 +1,4 @@
-const C='chad-move-v5',A=['./','index.html','app.js','asr-worker.js','quality.js','style.css','manifest.webmanifest','icon.svg'];
+const C='chad-move-v6',A=['./','index.html','app.js','asr-worker.js','quality.js','style.css','manifest.webmanifest','icon.svg'];
 self.oninstall=e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))};
 self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
 const save=(r,res)=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
