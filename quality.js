@@ -1,4 +1,4 @@
-export const T={sharp:60,dark:50,bright:220,minSide:480};
+export const T={sharp:90,dark:20,bright:200,minSide:480};
 const fit=(b,max)=>{const s=Math.min(1,max/Math.max(b.width,b.height));return[Math.round(b.width*s),Math.round(b.height*s)]};
 export function features(b){const[w,h]=fit(b,512),c=new OffscreenCanvas(w,h).getContext('2d');c.drawImage(b,0,0,w,h);
 const d=c.getImageData(0,0,w,h).data,g=new Float32Array(w*h);let sum=0;
