@@ -13,7 +13,7 @@ h2{font-size:20px;margin:0;letter-spacing:-.02em}h3{font-size:15px;margin:0;text
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;border:1px solid var(--line)}.seg input{display:none}
 .seg label{text-align:center;padding:10px;border-radius:9px;font-weight:600;font-size:15px;color:var(--mute)}.seg input:checked+label{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 .recwrap{display:flex;flex-direction:column;align-items:center;padding:22px 0 6px}
-.rec{width:112px;height:112px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;box-shadow:0 8px 28px rgba(240,178,58,.35);transition:transform .15s}
+.rec{width:112px;height:112px;border-radius:50%;border:0;background:var(--sky);color:#08142a;display:grid;place-items:center;box-shadow:0 8px 28px rgba(90,174,224,.35);transition:transform .15s}
 .rec svg{width:44px;height:44px}.rec:active{transform:scale(.96)}.rec:disabled{background:var(--line);color:var(--mute);box-shadow:none}
 .rec.live{background:var(--bad);color:#fff;animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 22px rgba(220,38,38,0)}}
 .timer{font:600 30px Inter,sans-serif;letter-spacing:-.02em;margin-top:14px;font-variant-numeric:tabular-nums}.status{margin:4px 0 0;color:var(--mute);font-size:14px;text-align:center}
