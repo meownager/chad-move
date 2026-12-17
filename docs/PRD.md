@@ -7,7 +7,7 @@
 ---
 
 ## 1. Problem & Target Users
-* **Primary users:** On-site electricians, industrial controls technicians (PLC/VFD/SCADA), and mechanical/plumbing repair workers on 10–12 hour shifts.
+* **Primary users:** On-site electricians, industrial controls technicians (PLC/VFD/SCADA), mechanical engineers, contract workers on long hour shifts.
 * **Pain points:**
   * **Fatigue:** Gloved or dirty hands; no one types detailed closeout notes after a long shift.
   * **Hostile environments:** Loud plant floors, dim cabinets, frequent loss of cellular/Wi-Fi.
