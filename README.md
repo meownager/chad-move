@@ -1,5 +1,7 @@
 # chad-move
-**Capture Hands-free Audio & Documentation on-the-Move.** Voice-first, on-device work logging for field technicians.
+CHAD Move - **Capture Hands-free Audio & Documentation on-the-Move.** 
+
+Voice-first, on-device work logging for field technicians.
 
 - 🎙 Tap to record → on-device Whisper transcript (word-for-word) or a structured timecard summary (Gemini, optional)
 - 📷 Work photo with an on-device quality check (blur, darkness, overexposure, low resolution)
