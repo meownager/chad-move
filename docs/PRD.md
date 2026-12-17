@@ -124,11 +124,5 @@
 | IP / confidentiality | Low | IP retained by author; open-source models and public data only; no employer data in repo |
 
 ---
-
-## 10. Future Roadmap (Post-v3)
-* **Smartwatch capture:** Wear OS / Apple Watch trigger for 15-second wrist voice updates.
-* **Multilingual crews:** On-device translation of notes (e.g., Spanish ↔ English).
-* **Healthcare visit logging:** Adapt for hospice and travel nurses with encryption, role-based access, HIPAA-compliant audit trails, and Electronic Visit Verification (EVV) alignment.
-
 ---
 Author: Syeda M.
