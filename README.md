@@ -10,12 +10,14 @@ Voice-first work logging for field technicians: speak a closeout note, snap a ph
 - 🔐 **Invite-only sign-in** and row-level security: workers see only their own entries; admins see all, with filters, CSV/PDF export and JSON backup.
 
 ## How it works
+Works on any phone or iPad (iOS or Android) with a camera and Wi-Fi/cellular. Full model-by-model details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
 | Layer | Technology | Why |
 |---|---|---|
 | Speech-to-text | OpenAI Whisper `tiny.en` / `base.en` (open-source), ONNX 8-bit via Transformers.js, runs in the browser | Works offline; audio never leaves the device; no speech server |
 | Summary (optional) | Google Gemini (`gemini-2.5-flash`), fixed JSON schema, temperature 0 | Consistent structured output; grounding score flags words not in the transcript |
-| Photo check | Laplacian-variance blur + mean luminance + resolution check (JavaScript) | Instant on low-end phones; tuned on degraded open-source images (held-out F1 0.95) |
-| App | Static installable web app (HTML/CSS/JS, service worker) | One codebase for Android and iPhone; any HTTPS host |
+| Photo check | Laplacian-variance blur + mean luminance + resolution check (JavaScript) | Instant on any phone or iPad; tuned on degraded open-source images (held-out F1 0.95) |
+| App | Static installable web app (HTML/CSS/JS, service worker) | One codebase for iPhone, iPad and Android; any HTTPS host |
 | Backend | Supabase (Postgres, Auth, Storage) with row-level security | Private photo bucket, per-user access rules, append-only entries |
 
 All backend calls live in `cloud.js`, so the app can be pointed at a different backend by replacing that one file.
@@ -29,7 +31,7 @@ All backend calls live in `cloud.js`, so the app can be pointed at a different b
 See [`eval/RESULTS.md`](eval/RESULTS.md). Reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech).
 
 ## Docs
-[Product requirements](docs/PRD.md) · [Setup](docs/SETUP.md)
+[Product requirements](docs/PRD.md) · [Methodology](docs/METHODOLOGY.md) · [Setup](docs/SETUP.md)
 
 ## License
 MIT, provided as-is. See [LICENSE](LICENSE).
