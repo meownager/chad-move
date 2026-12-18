@@ -1,23 +1,47 @@
 # chad-move
-CHAD Move - **Capture Hands-free Audio & Documentation on-the-Move.** 
+**Capture Hands-free Audio & Documentation on-the-Move.**
+Voice-first work logging for field technicians: speak a closeout note, snap a photo, and get a clean, searchable record.
 
-Voice-first, on-device work logging for field technicians.
+**Live app:** https://meownager.github.io/chad-move/ (invite-only)
 
-- 🎙 Tap to record → on-device Whisper transcript (word-for-word) or a structured timecard summary (Gemini, optional)
-- 📷 Work photo with an on-device quality check (blur, darkness, overexposure, low resolution)
-- 📴 Works offline after first load · 💾 entries stay on the phone · 📤 CSV / PDF export
-- 🌐 No backend: static site on GitHub Pages, ML runs in the browser
+## Features
+- **Voice notes, transcribed on the phone**: word-for-word, or an optional structured summary (task, asset/location, actions, parts, duration, follow-ups) with a grounding score.
+- **Photo quality check** on the phone: flags blurry, dark, overexposed or low-resolution photos.
+- **Job details** on every entry: project/job number, task category, site/area.
+- **Offline-first**: entries save on the phone and sync when there is signal.
+- **Invite-only sign-in** and row-level security: workers see only their own entries; admins see all, with filters, CSV/PDF export and JSON backup.
 
-## Run it
-1. Repo **Settings → Pages →** deploy from branch `main`, folder `/ (root)`.
-2. Open `https://meownager.github.io/chad-move/` on a phone → **Add to Home Screen**.
-3. First launch downloads the speech model once (use Wi-Fi). For Summary mode, add a Gemini API key (aistudio.google.com) under Settings; it is stored only on that phone.
+## How it works
+Works on any phone or iPad (iOS or Android) with a camera and Wi-Fi/cellular. Full model-by-model details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+| Layer | Technology | Why |
+|---|---|---|
+| Speech-to-text | OpenAI Whisper `tiny.en` / `base.en` (open-source), ONNX 8-bit via Transformers.js, runs in the browser | Works offline; audio never leaves the device; no speech server |
+| Summary (optional) | Google Gemini (`gemini-2.5-flash`), fixed JSON schema, temperature 0 | Consistent structured output; grounding score flags words not in the transcript |
+| Photo check | Laplacian-variance blur + mean luminance + resolution check (JavaScript) | Instant on any phone or iPad; tuned on degraded open-source images (held-out F1 0.95) |
+| App | Static installable web app (HTML/CSS/JS, service worker) | One codebase for iPhone, iPad and Android; any HTTPS host |
+| Backend | Supabase (Postgres, Auth, Storage) with row-level security | Private photo bucket, per-user access rules, append-only entries |
+
+## Decisions & lessons
+- **Privacy first:** I put speech-to-text on the phone so field audio never leaves the device; only the optional summary uses the cloud.
+- **Real devices break assumptions:** saving worked on Chrome but failed silently on iPhone because Safari couldn't store photos in its local database. Storing photos as raw bytes fixed it, and I added visible error messages so failures are never silent.
+- **Measure before shipping:** the default photo thresholds missed too much blur. I tuned them on a held-out split, which raised F1 from 0.90 to 0.95.
+- **Explainable over complex:** I chose a classical photo check over a neural network for v0. It's instant, needs no download, and every flag has a measurable reason.
+
+## Known limitations
+- Sign-in emails: the backend's built-in email sender only reaches project team members; a custom email service (SMTP) is needed before inviting workers.
+- AI summaries send transcript text to Google's Gemini API.
+- Speech accuracy (WER) has not been measured yet; the photo check has (see below).
+- Tested on iPhone (Safari) and desktop Chromium.
 
 ## Accuracy
-See [`eval/RESULTS.md`](eval/RESULTS.md) · reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech, run on Kaggle GPU).
+See [`eval/RESULTS.md`](eval/RESULTS.md). Reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech).
 
 ## Docs
-[Product requirements](docs/PRD.md)
+[Product requirements](docs/PRD.md) · [Methodology](docs/METHODOLOGY.md) · [Setup](docs/SETUP.md)
+
+## License
+MIT, provided as-is. See [LICENSE](LICENSE).
 
 ---
 Author: Syeda M.

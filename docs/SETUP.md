@@ -37,7 +37,7 @@ where id = (select id from auth.users where email = 'YOUR_EMAIL');
 Members of that org see its logo in the header; nobody else does. Use a client's logo only with their written permission.
 
 ## 6. Backups
-The free plan has no automatic backups. Weekly: open the app as admin → Entries → **Backup** (JSON of all entries). Photos stay in the private `photos` bucket.
+Back up weekly: open the app as admin → Entries → **Backup** (JSON of all entries). Photos stay in the private `photos` bucket.
 
 ---
 Author: Syeda M.
