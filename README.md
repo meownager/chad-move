@@ -27,6 +27,12 @@ All backend calls live in `cloud.js`, so the app can be pointed at a different b
 2. Host the files on any HTTPS static host (e.g. GitHub Pages, an internal web server). HTTPS is required for the microphone and camera.
 3. Open the app on a phone → sign in → optionally **Add to Home Screen**.
 
+## Decisions & lessons
+- **Privacy first:** I put speech-to-text on the phone so field audio never leaves the device; only the optional summary uses the cloud.
+- **Real devices break assumptions:** saving worked on Chrome but failed silently on iPhone because Safari couldn't store photos in its local database. Storing photos as raw bytes fixed it, and I added visible error messages so failures are never silent.
+- **Measure before shipping:** the default photo thresholds missed too much blur. I tuned them on a held-out split, which raised F1 from 0.90 to 0.95.
+- **Explainable over complex:** I chose a classical photo check over a neural network for v0. It's instant, needs no download, and every flag has a measurable reason.
+
 ## Known limitations
 - Sign-in emails: the backend's built-in email sender only reaches project team members; connect your own email service (SMTP) before inviting workers.
 - AI summaries send transcript text to Google's Gemini API; review the data terms before enabling.
