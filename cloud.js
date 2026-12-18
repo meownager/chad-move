@@ -15,3 +15,5 @@ export const fetchEntries=async()=>ok(await sb.from('entries').select('*,profile
 export async function photoUrls(paths){if(!paths.length)return{};const d=ok(await sb.storage.from('photos').createSignedUrls(paths,3600));return Object.fromEntries(d.filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]))}
 export const logoUrl=async p=>ok(await sb.storage.from('branding').createSignedUrl(p,3600)).signedUrl;
 export async function remove(row){if(row.photo_path)await sb.storage.from('photos').remove([row.photo_path]);ok(await sb.from('entries').delete().eq('id',row.id))}
+export async function summarize(transcript){const {data,error}=await sb.functions.invoke('summarize',{body:{transcript}});
+if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw Error(m)}return data.summary}

@@ -12,7 +12,7 @@ let me=null,profile=null,worker,rec,photo=null,qc=null,summary=null,grounding=nu
 const VIEWS=['auth','profile','capture','log'];
 function show(v){VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);$('tabs').hidden=!['capture','log'].includes(v);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='log')render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.v));
-['key','gmodel','asrModel'].forEach(k=>{const e=$(k),v=localStorage.getItem(k);if(v)e.value=v;e.onchange=()=>{localStorage.setItem(k,e.value);if(k==='asrModel')load()}});
+['asrModel'].forEach(k=>{const e=$(k),v=localStorage.getItem(k);if(v)e.value=v;e.onchange=()=>{localStorage.setItem(k,e.value);if(k==='asrModel')load()}});
 $('openSettings').onclick=()=>$('settings').showModal();
 const clock=()=>$('now').textContent=new Date().toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});clock();setInterval(clock,30000);
 
@@ -55,20 +55,15 @@ $('asrChip').hidden=false;$('asrChip').textContent=`On-device · ${(ms/1000).toF
 function clearSum(){summary=grounding=null;$('summary').hidden=true}
 document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>mode()==='summary'&&$('text').value.trim()?summarize():clearSum());
 
-const SCHEMA={type:'OBJECT',properties:{task:{type:'STRING'},asset_location:{type:'STRING'},actions:{type:'ARRAY',items:{type:'STRING'}},parts:{type:'ARRAY',items:{type:'STRING'}},duration:{type:'STRING'},follow_ups:{type:'ARRAY',items:{type:'STRING'}}},required:['task','actions']};
-const PROMPT='Convert this field technician voice note into a timecard entry. Use ONLY facts stated in the note. Leave a field empty if not stated. Never guess.\n\nNote:\n';
 const words=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2);
 const ground=(o,t)=>{const T=new Set(words(t)),W=words(JSON.stringify(Object.values(o)));return W.length?Math.round(100*W.filter(w=>T.has(w)).length/W.length):100};
 const pairs=o=>Object.entries(o||{}).filter(([,v])=>v&&v.length).map(([k,v])=>[k.replace('_',' '),[].concat(v).join('; ')]);
 const fmt=o=>pairs(o).map(([k,v])=>`${k}: ${v}`).join('\n');
 const dl=o=>{const d=document.createElement('dl');pairs(o).forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;d.append(dt,dd)});return d};
-async function summarize(){const k=$('key').value;if(!k)return toast('Add a Gemini API key in Settings to use Summary',true);status('Summarizing…');
-try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${$('gmodel').value}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},
-body:JSON.stringify({contents:[{parts:[{text:PROMPT+$('text').value}]}],generationConfig:{temperature:0,responseMimeType:'application/json',responseSchema:SCHEMA}})});
-if(!r.ok)throw Error(`${r.status} ${(await r.text()).slice(0,100)}`);
-summary=JSON.parse((await r.json()).candidates[0].content.parts[0].text);grounding=ground(summary,$('text').value);$('sumList').replaceChildren(...dl(summary).childNodes);
+async function summarize(){if(!navigator.onLine)return toast('Summary needs signal. Transcript kept; save as word-for-word.',true);status('Summarizing…');
+try{summary=await C.summarize($('text').value);grounding=ground(summary,$('text').value);$('sumList').replaceChildren(...dl(summary).childNodes);
 const g=$('groundChip');g.textContent=`Grounding ${grounding}%`;g.className='chip '+(grounding<80?'warn':'ok');$('summary').hidden=false;status('Tap to record')}
-catch(e){status('Tap to record');fail('Summary (transcript kept)',e)}}
+catch(e){summary=grounding=null;status('Tap to record');fail('Summary (transcript kept)',e)}}
 
 $('photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
 try{qc=await checkPhoto(f);const b=await compress(f);photo={buf:await b.arrayBuffer()};$('preview').src=URL.createObjectURL(b);$('shot').hidden=false;$('drop').hidden=true;
