@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>chad-move</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#0b1d36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0M12 17v4m-3 0h6"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
@@ -11,13 +11,31 @@
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
 </defs></svg>
 <header class="bar"><div class="brand"><img src="icon.svg" alt=""><div><b>chad-move</b><small>Capture Hands-free Audio &amp; Documentation on-the-Move</small></div></div>
-<button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></header>
+<div class="row"><span class="pill" id="syncPill" hidden></span><button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></div></header>
 
 <main>
-<section id="view-capture" class="view">
+<section id="view-auth" class="view" hidden><div class="card">
+<h2>Sign in</h2><p class="muted">Invite-only. Use the email your admin invited, then open the link we send you in this browser.</p>
+<label class="fld">Work email<input id="email" type="email" autocomplete="email" inputmode="email"></label>
+<button class="btn primary block" id="sendCode">Email me a sign-in link</button>
+<div id="codeRow" hidden><label class="fld">Have a code instead? (optional)<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+<button class="btn primary block" id="verifyCode">Verify and continue</button></div></div></section>
+
+<section id="view-profile" class="view" hidden><div class="card">
+<h2>Your profile</h2><p class="muted">One-time setup. Shown on your entries.</p>
+<label class="fld">Full name<input id="pName" autocomplete="name"></label>
+<label class="fld">Role<select id="pRole"><option value="electrician">Electrician</option><option value="controls_tech">Controls technician</option><option value="service_tech">Service technician</option><option value="other">Other</option></select></label>
+<button class="btn primary block" id="saveProfile">Save profile</button></div></section>
+
+<section id="view-capture" class="view" hidden>
+<div class="card"><div class="card-head"><h3>Job</h3></div><div class="grid2">
+<label class="fld">Project / job no.<input id="job" maxlength="40" placeholder="e.g. 24-118"></label>
+<label class="fld">Task<select id="task"><option value="">Select…</option><option value="electrical_panel">Electrical panel</option><option value="wiring_termination">Wiring / termination</option><option value="controls_plc">Controls / PLC / VFD</option><option value="valve_piping">Valve / piping</option><option value="mechanical_repair">Mechanical repair</option><option value="inspection">Inspection</option><option value="other">Other</option></select></label></div>
+<label class="fld">Site / area (optional)<input id="site" maxlength="120" placeholder="e.g. Line 3, MCC room"></label></div>
 <div class="card">
 <div class="card-head"><h2>New entry</h2><span class="muted" id="now"></span></div>
 <div class="seg" role="tablist"><input type="radio" name="mode" id="m1" value="verbatim" checked><label for="m1">Word-for-word</label><input type="radio" name="mode" id="m2" value="summary"><label for="m2">Summary</label></div>
@@ -38,16 +56,20 @@
 
 <section id="view-log" class="view" hidden>
 <div class="card-head pad"><h2>Entries <span class="muted" id="count"></span></h2>
-<div class="row"><button class="btn ghost sm" id="csv"><svg><use href="#i-down"/></svg>CSV</button><button class="btn ghost sm" id="pdf"><svg><use href="#i-down"/></svg>PDF</button></div></div>
+<div class="row noprint"><button class="btn ghost sm admin-only" id="backup"><svg><use href="#i-cloud"/></svg>Backup</button><button class="btn ghost sm" id="csv"><svg><use href="#i-down"/></svg>CSV</button><button class="btn ghost sm" id="pdf"><svg><use href="#i-down"/></svg>PDF</button></div></div>
+<div class="card filters admin-only noprint"><div class="grid2"><label class="fld">Worker<select id="fWorker"><option value="">All workers</option></select></label><label class="fld">Project<input id="fJob" placeholder="Any"></label>
+<label class="fld">From<input id="fFrom" type="date"></label><label class="fld">To<input id="fTo" type="date"></label></div></div>
+<p class="hint" id="offlineNote" hidden>Offline: showing entries saved on this phone only.</p>
 <ul id="list" class="list"></ul><p class="empty muted" id="empty">No entries yet. Record your first one.</p>
 </section>
 <footer class="sig">chad-move · Designed by Syeda M.</footer>
 </main>
 
-<nav class="tabs"><button class="tab on" data-v="capture"><svg><use href="#i-plus"/></svg>Capture</button><button class="tab" data-v="log"><svg><use href="#i-list"/></svg>Entries</button></nav>
+<nav class="tabs" id="tabs" hidden><button class="tab on" data-v="capture"><svg><use href="#i-plus"/></svg>Capture</button><button class="tab" data-v="log"><svg><use href="#i-list"/></svg>Entries</button></nav>
 <div id="toast" class="toast" role="status"></div>
 
 <dialog id="settings"><form method="dialog"><h2>Settings</h2>
+<div class="acct"><b id="acctName"></b><span class="muted" id="acctEmail"></span><button type="button" class="btn ghost sm" id="signOut">Sign out</button></div>
 <label>Speech model<select id="asrModel"><option value="Xenova/whisper-tiny.en">Tiny · fastest</option><option value="Xenova/whisper-base.en">Base · more accurate</option></select></label>
 <label>Gemini API key<input id="key" type="password" autocomplete="off" placeholder="Stored on this device only"></label>
 <label>Gemini model<input id="gmodel" value="gemini-2.5-flash"></label>
