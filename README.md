@@ -1,23 +1,38 @@
 # chad-move
-CHAD Move - **Capture Hands-free Audio & Documentation on-the-Move.** 
+**Capture Hands-free Audio & Documentation on-the-Move.**
+Voice-first work logging for field technicians: speak a closeout note, snap a photo, and get a clean, searchable record.
 
-Voice-first, on-device work logging for field technicians.
+## Features
+- 🎙 **Voice notes, transcribed on the phone**: word-for-word, or an optional structured summary (task, asset/location, actions, parts, duration, follow-ups) with a grounding score.
+- 📷 **Photo quality check** on the phone: flags blurry, dark, overexposed or low-resolution photos.
+- 🧾 **Job details** on every entry: project/job number, task category, site/area.
+- 📴 **Offline-first**: entries save on the phone and sync when there is signal.
+- 🔐 **Invite-only sign-in** and row-level security: workers see only their own entries; admins see all, with filters, CSV/PDF export and JSON backup.
 
-- 🎙 Tap to record → on-device Whisper transcript (word-for-word) or a structured timecard summary (Gemini, optional)
-- 📷 Work photo with an on-device quality check (blur, darkness, overexposure, low resolution)
-- 📴 Works offline after first load · 💾 entries stay on the phone · 📤 CSV / PDF export
-- 🌐 No backend: static site on GitHub Pages, ML runs in the browser
+## How it works
+| Layer | Technology | Why |
+|---|---|---|
+| Speech-to-text | OpenAI Whisper `tiny.en` / `base.en` (open-source), ONNX 8-bit via Transformers.js, runs in the browser | Works offline; audio never leaves the device; no speech server |
+| Summary (optional) | Google Gemini (`gemini-2.5-flash`), fixed JSON schema, temperature 0 | Consistent structured output; grounding score flags words not in the transcript |
+| Photo check | Laplacian-variance blur + mean luminance + resolution check (JavaScript) | Instant on low-end phones; tuned on degraded open-source images (held-out F1 0.95) |
+| App | Static installable web app (HTML/CSS/JS, service worker) | One codebase for Android and iPhone; any HTTPS host |
+| Backend | Supabase (Postgres, Auth, Storage) with row-level security | Private photo bucket, per-user access rules, append-only entries |
 
-## Run it
-1. Repo **Settings → Pages →** deploy from branch `main`, folder `/ (root)`.
-2. Open `https://meownager.github.io/chad-move/` on a phone → **Add to Home Screen**.
-3. First launch downloads the speech model once (use Wi-Fi). For Summary mode, add a Gemini API key (aistudio.google.com) under Settings; it is stored only on that phone.
+All backend calls live in `cloud.js`, so the app can be pointed at a different backend by replacing that one file.
+
+## Get started
+1. Set up the backend and fill in `config.js`: see **[docs/SETUP.md](docs/SETUP.md)**.
+2. Host the files on any HTTPS static host (e.g. GitHub Pages, an internal web server). HTTPS is required for the microphone and camera.
+3. Open the app on a phone → sign in → optionally **Add to Home Screen**.
 
 ## Accuracy
-See [`eval/RESULTS.md`](eval/RESULTS.md) · reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech, run on Kaggle GPU).
+See [`eval/RESULTS.md`](eval/RESULTS.md). Reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech).
 
 ## Docs
-[Product requirements](docs/PRD.md)
+[Product requirements](docs/PRD.md) · [Setup](docs/SETUP.md)
+
+## License
+MIT, provided as-is. See [LICENSE](LICENSE).
 
 ---
 Author: Syeda M.
