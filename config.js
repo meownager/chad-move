@@ -1,1 +1,2 @@
-export const CFG={url:'https://dxpbgnutxiizgulcbifn.supabase.co',key:'sb_publishable_cT9Qu1kmBFaXXz8xe4S8mg_5SxcXunu'};
+// Fill in with your own Supabase project (Project Settings -> API Keys). See docs/SETUP.md.
+export const CFG={url:'',key:''};

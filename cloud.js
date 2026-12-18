@@ -1,5 +1,6 @@
 import {CFG} from './config.js';
-export const sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+export const configured=!!(CFG.url&&CFG.key);
+export const sb=configured?window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
 const ok=({data,error})=>{if(error)throw error;return data};
 export const session=async()=>ok(await sb.auth.getSession()).session;
 export const sendCode=email=>sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});

@@ -1,6 +1,7 @@
 import {checkPhoto,compress} from './quality.js';
 import * as L from './local.js';
 import * as C from './cloud.js';
+if(!C.configured){document.querySelector('main').innerHTML='<div class="card"><h2>Setup required</h2><p class="muted">This copy is not connected to a database yet. Add your Supabase project URL and publishable key to <b>config.js</b>, then reload. See <b>docs/SETUP.md</b>.</p></div>';throw new Error('chad-move: config.js is empty')}
 const $=id=>document.getElementById(id),mode=()=>document.querySelector('[name=mode]:checked').value,status=t=>$('status').textContent=t;
 let tt;const toast=(t,err)=>{const e=$('toast');e.textContent=t;e.className='toast show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>e.className='toast',err?5000:2200)};
 const fail=(w,e)=>{console.error(w,e);toast(`${w} failed: ${e?.message||e}`,true)};
