@@ -99,14 +99,14 @@
 
 ---
 
-## 8. Milestones
+## 8. Roadmap
 
-| Milestone | Target | Exit Criteria |
+| Stage | Scope | Exit Criteria |
 | :--- | :--- | :--- |
-| **v0 Prototype** | **Dec 18, 2026** | Live PWA: record → on-device Whisper → optional summary → photo gate → save → export. Photo-gate eval published. |
-| **v1 Offline & ML Baseline** | Jan 2027 | On-device summary; trade-term normalization; baseline WER, hallucination, photo metrics in repo; runs on phones and iPads. |
-| **v2 Fine-Tuned Models** | Feb 2027 | Fine-tuned Whisper `base` + degradation-trained tagger; before/after tables published. |
-| **v3 Field-Simulated Pilot** | Mar 2027 | 20+ simulated shift logs on phones and iPads (< 60 s median); pilot report. |
+| **v0 Prototype** | Shipped | Installable app: record → on-device Whisper → optional summary → photo gate → save → sync → export. Photo-gate eval published. |
+| **v1 Offline & ML Baseline** | Next | On-device summary; trade-term normalization; baseline WER, hallucination and photo metrics. |
+| **v2 Fine-Tuned Models** | Later | Fine-tuned Whisper `base` + degradation-trained tagger; before/after tables. |
+| **v3 Field Pilot** | Later | 20+ shift logs on phones and iPads (< 60 s median); pilot report. |
 
 ---
 

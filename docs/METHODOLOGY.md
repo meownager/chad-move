@@ -143,5 +143,11 @@ Photo → longest side ≤ **1280 px** → **JPEG, quality 0.7** → stored as r
 | Access | Database row-level security: workers can add and read only their own entries; admins can read, filter, export and delete all entries in their organization. Photos are viewed through signed links that expire after 1 hour. |
 | Export | CSV (one row per entry, 14 columns) and print/PDF of the filtered list; admins also get a JSON backup. |
 
+## Future build
+
+* **Speech:** LoRA fine-tune of Whisper on made-up trade speech generated with open text-to-speech voices, mixed with open job-site noise, so acronyms like VFD, PLC and SCADA are recognized reliably.
+* **Summary:** move from Gemini to Qwen2.5-0.5B running on the phone, with a simple rule-based fallback, so summaries work fully offline and no text leaves the device.
+* **Photo:** train a small image classifier (MobileNetV3 or EfficientNet-Lite) on deliberately degraded photos, to tag each photo by task type (electrical panel, wiring termination, valve/piping, mechanical repair).
+
 ---
 Author: Syeda M.
