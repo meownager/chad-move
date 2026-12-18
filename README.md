@@ -3,11 +3,11 @@
 Voice-first work logging for field technicians: speak a closeout note, snap a photo, and get a clean, searchable record.
 
 ## Features
-- 🎙 **Voice notes, transcribed on the phone**: word-for-word, or an optional structured summary (task, asset/location, actions, parts, duration, follow-ups) with a grounding score.
-- 📷 **Photo quality check** on the phone: flags blurry, dark, overexposed or low-resolution photos.
-- 🧾 **Job details** on every entry: project/job number, task category, site/area.
-- 📴 **Offline-first**: entries save on the phone and sync when there is signal.
-- 🔐 **Invite-only sign-in** and row-level security: workers see only their own entries; admins see all, with filters, CSV/PDF export and JSON backup.
+- **Voice notes, transcribed on the phone**: word-for-word, or an optional structured summary (task, asset/location, actions, parts, duration, follow-ups) with a grounding score.
+- **Photo quality check** on the phone: flags blurry, dark, overexposed or low-resolution photos.
+- **Job details** on every entry: project/job number, task category, site/area.
+- **Offline-first**: entries save on the phone and sync when there is signal.
+- **Invite-only sign-in** and row-level security: workers see only their own entries; admins see all, with filters, CSV/PDF export and JSON backup.
 
 ## How it works
 Works on any phone or iPad (iOS or Android) with a camera and Wi-Fi/cellular. Full model-by-model details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -26,6 +26,12 @@ All backend calls live in `cloud.js`, so the app can be pointed at a different b
 1. Set up the backend and fill in `config.js`: see **[docs/SETUP.md](docs/SETUP.md)**.
 2. Host the files on any HTTPS static host (e.g. GitHub Pages, an internal web server). HTTPS is required for the microphone and camera.
 3. Open the app on a phone → sign in → optionally **Add to Home Screen**.
+
+## Known limitations
+- Sign-in emails: the backend's built-in email sender only reaches project team members; connect your own email service (SMTP) before inviting workers.
+- AI summaries send transcript text to Google's Gemini API; review the data terms before enabling.
+- Speech accuracy (WER) has not been measured yet; the photo check has (see below).
+- Tested on iPhone (Safari) and desktop Chromium; test on your crews' devices before rollout.
 
 ## Accuracy
 See [`eval/RESULTS.md`](eval/RESULTS.md). Reproduce: `eval/img_eval.py` + `eval/img_features.mjs` (photo check), `eval/asr_eval.py` (speech).
