@@ -1,6 +1,6 @@
 # Product Requirements Document: chad-move
 **Full Name:** Capture Hands-free Audio & Documentation on-the-Move
-**Repository:** `github.com/meownager/chad-move` | **Author:** Syeda M.
+**Author:** Syeda M.
 **Reference Device:** Samsung Galaxy A15 4G (4 GB RAM, Helio G99, Android 14) | **Date:** December 16, 2026
 **Platform:** Installable browser app (PWA): one codebase for Android and iPhone, static hosting on GitHub Pages
 
@@ -11,7 +11,7 @@
 * **Pain points:**
   * **Fatigue:** Gloved or dirty hands; no one types detailed closeout notes after a long shift.
   * **Hostile environments:** Loud plant floors, dim cabinets, frequent loss of cellular/Wi-Fi.
-  * **Hardware:** Older or budget Android phones (≤4 GB RAM, 480p–720p sensors, heavy JPEG compression).
+  * **Hardware:** Older or low-end Android phones (≤4 GB RAM, 480p–720p sensors, heavy JPEG compression).
 
 ---
 
@@ -106,7 +106,7 @@
 | **v0 Prototype** | **Dec 18, 2026** | Live PWA: record → on-device Whisper → optional summary → photo gate → save → export. Photo-gate eval published. |
 | **v1 Offline & ML Baseline** | Jan 2027 | On-device summary; trade-term normalization; baseline WER, hallucination, photo metrics in repo; runs on reference device. |
 | **v2 Fine-Tuned Models** | Feb 2027 | Fine-tuned Whisper `base` + degradation-trained tagger; before/after tables published. |
-| **v3 Field-Simulated Pilot** | Mar 2027 | 20+ simulated shift logs on device (< 60 s median); case study and demo video. |
+| **v3 Field-Simulated Pilot** | Mar 2027 | 20+ simulated shift logs on device (< 60 s median); pilot report. |
 
 ---
 
